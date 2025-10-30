@@ -1,0 +1,52 @@
+<!--
+  ~ Radio Group Component
+  ~ Renders a group of radio button options
+  -->
+<sly data-sly-use.field="com.myNMsite.core.models.FormField"/>
+
+<div class="cmp-form-field cmp-form-field--radio" data-cmp-hook-form-field="radiogroup">
+
+    <!-- Label -->
+    <fieldset class="cmp-form-field__fieldset">
+        <legend class="cmp-form-field__legend">
+            ${field.label}
+            <sly data-sly-test="${field.required}">
+                <span class="cmp-form-field__required-marker">*</span>
+            </sly>
+        </legend>
+
+        <!-- Radio Options -->
+        <sly data-sly-list.option="${field.options}">
+            <div class="cmp-form-field__radio-option">
+                <input
+                    class="cmp-form-field__radio-input"
+                    type="radio"
+                    id="${field.id}-${optionList.index}"
+                    name="${field.name}"
+                    value="${option.value}"
+                    checked="${option.selected}"
+                    data-cmp-required="${field.required}"
+                    aria-required="${field.required}"/>
+                <label
+                    class="cmp-form-field__radio-label"
+                    for="${field.id}-${optionList.index}">
+                    ${option.label}
+                </label>
+            </div>
+        </sly>
+
+        <!-- Help Text -->
+        <sly data-sly-test="${field.helpText}">
+            <small id="${field.id}-description" class="cmp-form-field__help-text">
+                ${field.helpText}
+            </small>
+        </sly>
+
+        <!-- Error Message -->
+        <div class="cmp-form-field__error" role="alert" style="display: none;">
+            <span class="cmp-form-field__error-text"></span>
+        </div>
+
+    </fieldset>
+
+</div>

@@ -1,0 +1,42 @@
+<!--
+  ~ Text Area Component
+  ~ Renders a multi-line text input area
+  -->
+<sly data-sly-use.field="com.myNMsite.core.models.FormField"/>
+
+<div class="cmp-form-field cmp-form-field--textarea" data-cmp-hook-form-field="textarea">
+
+    <!-- Label -->
+    <label class="cmp-form-field__label" for="${field.id}">
+        ${field.label}
+        <sly data-sly-test="${field.required}">
+            <span class="cmp-form-field__required-marker">*</span>
+        </sly>
+    </label>
+
+    <!-- Text Area -->
+    <textarea
+        class="cmp-form-field__textarea"
+        id="${field.id}"
+        name="${field.name}"
+        placeholder="${field.placeholder}"
+        rows="5"
+        data-cmp-required="${field.required}"
+        data-cmp-min-length="${field.minLength}"
+        data-cmp-max-length="${field.maxLength}"
+        aria-describedby="${field.id}-description"
+        aria-required="${field.required}">${field.defaultValue}</textarea>
+
+    <!-- Help Text -->
+    <sly data-sly-test="${field.helpText}">
+        <small id="${field.id}-description" class="cmp-form-field__help-text">
+            ${field.helpText}
+        </small>
+    </sly>
+
+    <!-- Error Message -->
+    <div class="cmp-form-field__error" role="alert" style="display: none;">
+        <span class="cmp-form-field__error-text"></span>
+    </div>
+
+</div>

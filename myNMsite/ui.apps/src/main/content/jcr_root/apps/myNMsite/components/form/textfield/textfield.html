@@ -1,0 +1,44 @@
+<!--
+  ~ Text Field Component
+  ~ Renders a text input field with validation
+  -->
+<sly data-sly-use.field="com.myNMsite.core.models.FormField"/>
+
+<div class="cmp-form-field cmp-form-field--text" data-cmp-hook-form-field="textfield">
+
+    <!-- Label -->
+    <label class="cmp-form-field__label" for="${field.id}">
+        ${field.label}
+        <sly data-sly-test="${field.required}">
+            <span class="cmp-form-field__required-marker">*</span>
+        </sly>
+    </label>
+
+    <!-- Input Field -->
+    <input
+        class="cmp-form-field__input"
+        type="text"
+        id="${field.id}"
+        name="${field.name}"
+        value="${field.defaultValue}"
+        placeholder="${field.placeholder}"
+        data-cmp-required="${field.required}"
+        data-cmp-min-length="${field.minLength}"
+        data-cmp-max-length="${field.maxLength}"
+        data-cmp-pattern="${field.pattern}"
+        aria-describedby="${field.id}-description"
+        aria-required="${field.required}"/>
+
+    <!-- Help Text -->
+    <sly data-sly-test="${field.helpText}">
+        <small id="${field.id}-description" class="cmp-form-field__help-text">
+            ${field.helpText}
+        </small>
+    </sly>
+
+    <!-- Error Message -->
+    <div class="cmp-form-field__error" role="alert" style="display: none;">
+        <span class="cmp-form-field__error-text"></span>
+    </div>
+
+</div>

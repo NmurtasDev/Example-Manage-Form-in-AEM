@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:granite="http://www.adobe.com/jcr/granite/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Form Container"
+    sling:resourceType="cq/gui/components/authoring/dialog"
+    extraClientlibs="[myNMsite.base]"
+    helpPath="https://www.adobe.com/go/aem_cmp_form_container_v2"
+    trackingFeature="core-components:form:container:v2">
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/container">
+        <items jcr:primaryType="nt:unstructured">
+            <tabs
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/tabs"
+                maximized="{Boolean}true">
+                <items jcr:primaryType="nt:unstructured">
+
+                    <!-- Auto-Population Tab -->
+                    <autopopulate
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Auto-Population"
+                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                        margin="{Boolean}true">
+                        <items jcr:primaryType="nt:unstructured">
+                            <columns
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                margin="{Boolean}true">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <column
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                        <items jcr:primaryType="nt:unstructured">
+
+                                            <formName
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Form Name"
+                                                fieldDescription="Enter the name of the form schema to retrieve from the microservice (e.g., 'registration', 'contact')"
+                                                name="./formName"/>
+
+                                            <autoPopulate
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                                fieldDescription="When checked, form fields will be automatically created based on the schema from the microservice"
+                                                text="Auto-populate form fields from schema"
+                                                name="./autoPopulate"
+                                                value="{Boolean}true"
+                                                uncheckedValue="{Boolean}false"/>
+
+                                            <formSchema
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/hidden"
+                                                name="./formSchema"/>
+
+                                            <formTitle
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/hidden"
+                                                name="./formTitle"/>
+
+                                            <formDescription
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/hidden"
+                                                name="./formDescription"/>
+
+                                        </items>
+                                    </column>
+                                </items>
+                            </columns>
+                        </items>
+                    </autopopulate>
+
+                    <!-- Properties Tab -->
+                    <properties
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Properties"
+                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                        margin="{Boolean}true">
+                        <items jcr:primaryType="nt:unstructured">
+                            <columns
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                margin="{Boolean}true">
+                                <items jcr:primaryType="nt:unstructured">
+                                    <column
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                        <items jcr:primaryType="nt:unstructured">
+
+                                            <actionType
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                                fieldLabel="Action Type"
+                                                fieldDescription="The type of action to perform when the form is submitted"
+                                                name="./actionType">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <validation
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="Validate and Submit"
+                                                        value="validation"/>
+                                                    <store
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="Store Content"
+                                                        value="foundation/components/form/actions/store"/>
+                                                    <mail
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="Mail"
+                                                        value="foundation/components/form/actions/mail"/>
+                                                </items>
+                                            </actionType>
+
+                                            <redirect
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
+                                                fieldLabel="Thank You Page"
+                                                fieldDescription="Page to redirect to after successful form submission"
+                                                name="./redirect"
+                                                rootPath="/content"/>
+
+                                        </items>
+                                    </column>
+                                </items>
+                            </columns>
+                        </items>
+                    </properties>
+
+                </items>
+            </tabs>
+        </items>
+    </content>
+</jcr:root>

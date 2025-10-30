@@ -77,6 +77,18 @@
                             <type>zip</type>
                             <target>/apps/myNMsite-packages/application/install</target>
                         </embedded>
+                        <!-- PostgreSQL JDBC Driver -->
+                        <embedded>
+                            <groupId>org.postgresql</groupId>
+                            <artifactId>postgresql</artifactId>
+                            <target>/apps/myNMsite-packages/application/install</target>
+                        </embedded>
+                        <!-- HikariCP Connection Pool -->
+                        <embedded>
+                            <groupId>com.zaxxer</groupId>
+                            <artifactId>HikariCP</artifactId>
+                            <target>/apps/myNMsite-packages/application/install</target>
+                        </embedded>
                     </embeddeds>
                 </configuration>
             </plugin>
@@ -195,6 +207,20 @@
             <artifactId>myNMsite.ui.config</artifactId>
             <version>${project.version}</version>
             <type>zip</type>
+        </dependency>
+
+        <!-- PostgreSQL JDBC Driver -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.1</version>
+        </dependency>
+
+        <!-- HikariCP Connection Pool -->
+        <dependency>
+            <groupId>com.zaxxer</groupId>
+            <artifactId>HikariCP</artifactId>
+            <version>5.1.0</version>
         </dependency>
 
     </dependencies>

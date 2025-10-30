@@ -1,0 +1,52 @@
+<!--
+  ~ Select Field Component
+  ~ Renders a dropdown select field with options
+  -->
+<sly data-sly-use.field="com.myNMsite.core.models.FormField"/>
+
+<div class="cmp-form-field cmp-form-field--select" data-cmp-hook-form-field="selectfield">
+
+    <!-- Label -->
+    <label class="cmp-form-field__label" for="${field.id}">
+        ${field.label}
+        <sly data-sly-test="${field.required}">
+            <span class="cmp-form-field__required-marker">*</span>
+        </sly>
+    </label>
+
+    <!-- Select Field -->
+    <select
+        class="cmp-form-field__select"
+        id="${field.id}"
+        name="${field.name}"
+        data-cmp-required="${field.required}"
+        aria-describedby="${field.id}-description"
+        aria-required="${field.required}">
+
+        <!-- Placeholder option -->
+        <option value="">${field.placeholder || 'Select an option'}</option>
+
+        <!-- Dynamic options from schema -->
+        <sly data-sly-list.option="${field.options}">
+            <option
+                value="${option.value}"
+                selected="${option.selected}">
+                ${option.label}
+            </option>
+        </sly>
+
+    </select>
+
+    <!-- Help Text -->
+    <sly data-sly-test="${field.helpText}">
+        <small id="${field.id}-description" class="cmp-form-field__help-text">
+            ${field.helpText}
+        </small>
+    </sly>
+
+    <!-- Error Message -->
+    <div class="cmp-form-field__error" role="alert" style="display: none;">
+        <span class="cmp-form-field__error-text"></span>
+    </div>
+
+</div>

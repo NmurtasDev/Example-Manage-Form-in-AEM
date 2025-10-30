@@ -1,0 +1,60 @@
+<!--
+  ~ Form Container Component
+  ~ Renders a form with auto-populated fields from schema
+  -->
+<sly data-sly-use.formContainer="com.myNMsite.core.models.FormContainer"
+     data-sly-use.template="core/wcm/components/commons/v1/templates.html"
+     data-sly-use.actionTemplate="actionTemplate.html"
+     data-sly-use.clientLib="/libs/granite/sightly/templates/clientlib.html"/>
+
+<!-- Include form clientlib -->
+<sly data-sly-call="${clientLib.css @ categories='myNMsite.form'}"/>
+<sly data-sly-call="${clientLib.js @ categories='myNMsite.form'}"/>
+
+<sly data-sly-test="${formContainer.formName}">
+    <div class="cmp-form" data-cmp-is="form">
+
+        <!-- Form Title (if available from schema) -->
+        <sly data-sly-test="${formContainer.formTitle}">
+            <h2 class="cmp-form__title">${formContainer.formTitle}</h2>
+        </sly>
+
+        <!-- Form Description (if available from schema) -->
+        <sly data-sly-test="${formContainer.formDescription}">
+            <p class="cmp-form__description">${formContainer.formDescription}</p>
+        </sly>
+
+        <form class="cmp-form__content"
+              method="POST"
+              action="${formContainer.action @ context='uri'}"
+              enctype="multipart/form-data"
+              novalidate
+              data-cmp-hook-form="container">
+
+            <!-- Hidden fields for form identification -->
+            <input type="hidden" name="formName" value="${formContainer.formName}"/>
+            <input type="hidden" name="formSchema" value="${formContainer.formSchemaJson}"/>
+            <input type="hidden" name=":redirect" value="${formContainer.redirect @ context='uri'}"/>
+
+            <!-- Parsys for form fields -->
+            <sly data-sly-resource="${'fieldsContainer' @ resourceType='wcm/foundation/components/parsys'}"></sly>
+
+        </form>
+
+        <!-- Success/Error Messages -->
+        <div class="cmp-form__message cmp-form__message--success" style="display: none;">
+            <p>Form submitted successfully!</p>
+        </div>
+        <div class="cmp-form__message cmp-form__message--error" style="display: none;">
+            <p>There was an error submitting the form. Please try again.</p>
+        </div>
+
+    </div>
+</sly>
+
+<!-- Fallback message when no form name is configured -->
+<sly data-sly-test="${!formContainer.formName && wcmmode.edit}">
+    <div class="cmp-form__placeholder">
+        <p>Please configure the form name in the component dialog.</p>
+    </div>
+</sly>
