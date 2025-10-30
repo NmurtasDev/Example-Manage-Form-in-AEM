@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/conf/myNMsite" mode="merge"/>
+    <filter root="/content/myNMsite" mode="merge"/>
+    <filter root="/content/dam/myNMsite" mode="merge">
+        <exclude pattern="/content/dam/myNMsite(/.*)?"/>
+        <include pattern="/content/dam/myNMsite/jcr:content(/.*)?"/>
+    </filter>
+    <filter root="/content/dam/myNMsite/asset.jpg" mode="merge"/>
+    <filter root="/content/experience-fragments/myNMsite" mode="merge"/>
+</workspaceFilter>

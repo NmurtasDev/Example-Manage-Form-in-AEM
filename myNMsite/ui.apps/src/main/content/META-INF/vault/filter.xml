@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/apps/myNMsite/clientlibs"/>
+    <filter root="/apps/myNMsite/components"/>
+    <filter root="/apps/myNMsite/i18n"/>
+</workspaceFilter>
