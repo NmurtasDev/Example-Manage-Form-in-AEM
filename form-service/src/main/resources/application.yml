@@ -1,0 +1,27 @@
+server:
+  port: 8443
+  ssl:
+    enabled: true
+    # Keystore (server certificate)
+    key-store: classpath:keystore/server-keystore.p12
+    key-store-password: changeit
+    key-store-type: PKCS12
+    key-alias: server
+    # Truststore (client certificates)
+    trust-store: classpath:keystore/server-truststore.p12
+    trust-store-password: changeit
+    trust-store-type: PKCS12
+    # Mutual TLS configuration
+    client-auth: need
+
+spring:
+  application:
+    name: form-service
+  security:
+    # Additional security configuration can go here
+
+logging:
+  level:
+    root: INFO
+    net.nicolamurtas: DEBUG
+    org.springframework.security: DEBUG
