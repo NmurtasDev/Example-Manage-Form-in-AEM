@@ -1,0 +1,40 @@
+<div data-sly-use.formGenerator="com.myNMsite.core.models.FormGeneratorModel"
+     data-sly-test="${formGenerator.formId}"
+     class="form-generator"
+     data-form-id="${formGenerator.formId}">
+
+    <div class="form-generator__container">
+        <h2 class="form-generator__title">Form: ${formGenerator.formId}</h2>
+
+        <form action="${formGenerator.actionUrl}"
+              method="post"
+              class="generated-form"
+              data-cmp-is="form">
+
+            <!-- Container per i componenti form generati dinamicamente -->
+            <div class="form-generator__fields"
+                 data-sly-resource="${resource @ resourceType='wcm/foundation/components/parsys'}">
+            </div>
+
+            <div class="form-generator__actions">
+                <button type="submit" class="cmp-button">Invia</button>
+            </div>
+        </form>
+
+        <!-- Messaggio di debug in authoring mode -->
+        <sly data-sly-test="${wcmmode.edit || wcmmode.preview}">
+            <div class="form-generator__debug">
+                <p>Form ID: ${formGenerator.formId}</p>
+                <p>Backend URL: ${formGenerator.backendUrl}</p>
+                <p>Auto-generate: ${formGenerator.autoGenerate}</p>
+                <p>Form Code configurato: ${formGenerator.hasFormCode}</p>
+            </div>
+        </sly>
+    </div>
+</div>
+
+<div data-sly-test="${!formGenerator.formId}" class="cmp-placeholder">
+    <div class="cmp-placeholder__message">
+        Configura il Form Generator nella dialog
+    </div>
+</div>
